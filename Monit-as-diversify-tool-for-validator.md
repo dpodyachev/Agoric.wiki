@@ -79,3 +79,4 @@ or webhook for telegram bot
 
 <p><hr>
 Alternative monitor https://github.com/SimplyVC/panic very "active" and spam with RPC errors which happens.
+Panic with Agoric https://cremonafran.medium.com/how-to-monitor-your-agoric-node-using-panic-1afcf896b1c3
