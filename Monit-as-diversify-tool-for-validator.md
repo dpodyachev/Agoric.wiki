@@ -30,7 +30,7 @@ apt-get install monit
 Recommended configuration file /etc/monit/monitrc:<br>
 
 set daemon 15<br>
-  with start delay 1<br>
+  with start delay 320<br>
 <br>
 set logfile   /var/log/monit.log<br>
 set idfile    /var/lib/monit/id<br>
