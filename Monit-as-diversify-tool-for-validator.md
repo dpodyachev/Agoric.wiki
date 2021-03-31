@@ -1,0 +1,76 @@
+## Diversify tool for validator
+
+Monit is free open source software that helps to keep Agoric process. Monit can restart service when Agoric not responding or that have crashed. I used systemd and daemontools before but with Monit I can control Agoric on old system where no systemd.
+
+In this article, I'll show how to install and configure Monit to control process.
+
+## Install
+<table>
+  <tr>
+    <td colspan="2">To install, run the command on the server</td>
+  </tr>
+  <tr>
+    <td>Centos 7-8</td>
+    <td>Debian or Ubuntu</td>
+  </tr>
+  <tr>
+    <td>
+<pre>yum install epel-release
+yum update
+yum install monit
+systemctl enable monit
+systemctl start monit</pre>
+    </td>
+    <td>
+apt-get install monit
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+Recommended configuration file /etc/monit/monitrc:<br>
+
+set daemon 15<br>
+  with start delay 1<br>
+<br>
+set logfile   /var/log/monit.log<br>
+set idfile    /var/lib/monit/id<br>
+set statefile /var/lib/monit/state<br>
+<br>
+set httpd port <b>8812</b> and<br>
+  use address localhost<br>
+  allow localhost<br>
+  allow admin:AgoricPaSSword # require user 'admin' with password 'AgoricPaSSword'<br>
+  include /etc/monit/conf.d/*<br>
+<br>
+check process agoric.pid with pidfile /var/run/agoric.pid<br>
+    start program = "/bin/sh -c 'ulimit -n 65536; OTEL_EXPORTER_PROMETHEUS_PORT=9464 GOROOT=/usr/local/go GOPATH=$HOME/go GO111MODULE=on PATH=$PATH:/usr/local/go/bin:$HOME/go/bin $HOME/go/bin/ag-chain-cosmos start --log_level=panic --rpc.laddr tcp://127.0.0.1:26657 ; pidof node >/var/run/agoric.pid'"<br>
+    stop program = "/bin/sh -c 'kill `cat /var/run/agoric.pid`'"<br>
+<br>
+or<br>
+    start program = "systemctl start ag-chain-cosmos"<br>
+    stop program = "systemctl stop ag-chain-cosmos"<br>
+<br>
+Restart monit to apply changes:<br>
+systemctl daemon-reload; systemctl restart monit<br>
+or<br>
+/etc/init.d/monit restart<br>
+    </td>
+  </tr>
+</table>
+
+Commands help:
+<p>monit reload — reload configuration files
+<p>monit summary — short information
+<p>monit start agoric — start Agoric
+<p>monit stop agoric — stop Agoric
+<p>monit restart agoric — restart Agoric
+<p>
+<p>systemctl start monit
+<p>systemctl status monit
+
+<br>
+WEB monitoring avalaible on port 8812<br>
+I used mail server for alert:
+>set mailserver your.mail.server
+>set alert your.mail.address
+or webhook for telegram bot
