@@ -2,7 +2,7 @@
 
 Monit is free open source software that helps to keep Agoric process. Monit can restart service when Agoric not responding or that have crashed. I used systemd and daemontools before but with Monit I can control Agoric on old system where no systemd.
 
-In this article, I'll show how to install and configure Monit to control process and improve node uptime. It is really work as simple alert system and simple for beginners.
+In this article, I'll show how to install and configure Monit to control process and improve node uptime. It is really work as simple alert system and simplified for beginners.
 
 ## Install
 <table>
@@ -71,7 +71,7 @@ Commands help:
 <br>
 <hr>
 <p>
-<b>WEB monitoring avalaible on port 8812<br>http://217.73.86.206:8812/ for example</b><br>
+<b>WEB monitoring available on port 8812<br><a href=http://217.73.86.206:8812/>my monit</a> for example</b><br>
 I used mail server for alert:<br>
 set mailserver your.mail.server<br>
 set alert your.mail.address<br>
