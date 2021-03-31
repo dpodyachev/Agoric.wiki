@@ -69,8 +69,10 @@ Commands help:
 <p>systemctl status monit
 
 <br>
-WEB monitoring avalaible on port 8812<br>
-I used mail server for alert:
->set mailserver your.mail.server
->set alert your.mail.address
+<hr>
+<p>
+<b>WEB monitoring avalaible on port 8812</b><br>
+I used mail server for alert:<br>
+set mailserver your.mail.server<br>
+set alert your.mail.address<br>
 or webhook for telegram bot
