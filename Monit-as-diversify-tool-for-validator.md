@@ -71,7 +71,7 @@ Commands help:
 <br>
 <hr>
 <p>
-<b>WEB monitoring avalaible on port 8812</b><br>
+<b>WEB monitoring avalaible on port 8812<br>http://217.73.86.206:8812/ for example</b><br>
 I used mail server for alert:<br>
 set mailserver your.mail.server<br>
 set alert your.mail.address<br>
