@@ -76,3 +76,6 @@ I used mail server for alert:<br>
 set mailserver your.mail.server<br>
 set alert your.mail.address<br>
 or webhook for telegram bot
+
+<p><hr>
+Alternative monitor https://github.com/SimplyVC/panic very "active" and spam with RPC errors which happens.
